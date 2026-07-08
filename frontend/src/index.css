@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #10b981;       /* emerald -- crops/growth, primary brand */
+  --color-primary-dark: #059669;
+  --color-secondary: #38bdf8;     /* sky blue -- water/data */
+  --color-lime: #84cc16;          /* lime -- health/positive */
+  --color-accent: #f97316;        /* orange -- attention/CTA */
+  --color-danger: #ef4444;
+  --color-void: #030712;          /* near-black background */
+  --color-panel: #0b1120;         /* dark gray-blue panel background */
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+@utility glass-card {
+  background: color-mix(in oklab, var(--color-panel) 55%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in oklab, white 10%, transparent);
+}
+
+@utility glow-emerald {
+  box-shadow: 0 0 24px 0 color-mix(in oklab, var(--color-primary) 45%, transparent);
+}
+
+@utility glow-sky {
+  box-shadow: 0 0 24px 0 color-mix(in oklab, var(--color-secondary) 45%, transparent);
+}
+
+@utility glow-orange {
+  box-shadow: 0 0 24px 0 color-mix(in oklab, var(--color-accent) 45%, transparent);
+}
+
+@utility text-gradient {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(color-mix(in oklab, white 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, white 6%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--color-primary) 40%, transparent);
+  border-radius: 999px;
+}

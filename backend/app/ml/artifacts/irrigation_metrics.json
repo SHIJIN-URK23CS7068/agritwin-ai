@@ -1,0 +1,5 @@
+{
+  "mae_liters_per_sqm": 0.3136913592949405,
+  "r2": 0.9643634672460903,
+  "note": "trained on domain-informed synthetic data, see app/ml/data_gen.py"
+}

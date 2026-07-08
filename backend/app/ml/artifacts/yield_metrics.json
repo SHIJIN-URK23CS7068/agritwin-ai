@@ -1,0 +1,5 @@
+{
+  "mae_t_per_ha": 0.7279509640592641,
+  "r2": 0.9754833621091299,
+  "note": "trained on domain-informed synthetic data, see app/ml/data_gen.py"
+}
